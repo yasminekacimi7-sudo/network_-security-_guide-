@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" id="main-html">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sécurité Réseau | Yasmine Kacimi</title>
+    <style>
+        :root {
+            --primary: #0f172a;
+            --secondary: #1e293b;
+            --accent: #2563eb;
+            --accent-light: #eff6ff;
+            --bg: #f1f5f9;
+            --card: #ffffff;
+            --text: #334155;
+            --success: #10b981;
+            --danger: #ef4444;
+        }
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+        }
+        /* شريط اللغات العلوي */
+        .top-bar {
+            background-color: var(--primary);
+            padding: 0.85rem 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            border-bottom: 2px solid var(--accent);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        .brand {
+            color: #ffffff;
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+        .lang-buttons {
+            display: flex;
+            gap: 8px;
+        }
+        .lang-btn {
+            background: var(--secondary);
+            color: #e2e8f0;
+            border: 1px solid #475569;
+            padding: 0.45rem 1rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 0.9rem;
+            transition: 0.2s;
+        }
+        .lang-btn.active {
+            background: var(--accent);
+            color: #ffffff;
+            border-color: #60a5fa;
+            box-shadow: 0 0 10px rgba(37, 99, 235, 0.5);
+        }
+        header {
+            background: linear-gradient(135deg, #0f172a 0%, #1d4ed8 100%);
+            color: white;
+            text-align: center;
+            padding: 3rem 1.5rem;
+        }
+        header h1 {
+            margin: 0 0 12px 0;
+            font-size: 2.2rem;
+        }
+        header p {
+            margin: 0 auto;
+            color: #bfdbfe;
+            font-size: 1.1rem;
+            max-width: 750px;
+        }
+        .container {
+            max-width: 1100px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+        section {
+            background: var(--card);
+            margin-bottom: 2rem;
+            padding: 2rem;
+            border-radius: 16px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            border-inline-start: 6px solid var(--accent);
+        }
+        h2 {
+            color: var(--primary);
+            margin-top: 0;
+            font-size: 1.5rem;
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 0.6rem;
+        }
+        .grid-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+        .info-card {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 1.3rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .card-illustration {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 12px;
+            margin-bottom: 12px;
+            text-align: center;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 125px;
+        }
+        .info-card h3 {
+            margin: 0 0 8px 0;
+            color: var(--accent);
+            font-size: 1.15rem;
+        }
+        .example-box {
+            background: var(--accent-light);
+            border-inline-start: 4px solid var(--accent);
+            padding: 0.8rem;
+            margin-top: 1rem;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            color: #1e3a8a;
+        }
+        /* الكويز */
+        .question-block {
+            background: #f8fafc;
+            padding: 1.2rem;
+            border-radius: 10px;
+            margin-bottom: 1.2rem;
+            border: 1px solid #cbd5e1;
+        }
+        .question-title {
+            font-weight: bold;
+            font-size: 1.05rem;
+            margin-bottom: 0.8rem;
+            color: var(--primary);
+        }
+        .option-label {
+            display: block;
+            padding: 0.65rem 1rem;
+            margin-bottom: 0.5rem;
+            background: white;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+        .option-label:hover {
+            background: #eff6ff;
+            border-color: var(--accent);
+        }
+        .option-label input {
+            margin-inline-end: 10px;
+        }
+        .submit-btn {
+            background: var(--accent);
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border-radius: 10px;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 1rem;
+        }
+        .submit-btn:hover {
+            background: #1d4ed8;
+        }
+        #quiz-result {
+            margin-top: 1.2rem;
+            padding: 1.2rem;
+            border-radius: 10px;
+            font-weight: bold;
+            text-align: center;
+            font-size: 1.2rem;
+            display: none;
+        }
+        footer {
+            text-align: center;
+            padding: 2rem 1rem;
+            background-color: var(--primary);
+            color: #94a3b8;
+            margin-top: 3rem;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="top-bar">
+        <div class="brand">🛡️ CyberSec | Yasmine Kacimi</div>
+        <div class="lang-buttons">
+            <button type="button" class="lang-btn active" data-lang="ar">العربية</button>
+            <button type="button" class="lang-btn" data-lang="fr">Français</button>
+            <button type="button" class="lang-btn" data-lang="en">English</button>
+        </div>
+    </div>
+
+    <header>
+        <h1 id="header-title">أمن الشبكات (Sécurité Réseau)</h1>
+        <p id="header-subtitle">دليل بصري شامل للمفاهيم الأساسية، التهديدات السيبرانية، أمثلة تطبيقية، واختبار تفاعلي</p>
+    </header>
+
+    <div class="container">
+        <!-- 1. المقدمة -->
+        <section>
+            <h2 id="sec1-title">1. مقدمة حول أمن الشبكات</h2>
+            <p id="sec1-desc">يُعرف أمن الشبكات بأنه مجموعة السياسات، التقنيات، والبرمجيات المصممة لحماية سلامة، سرية، وتوفر البيانات والبنية التحتية للشبكة ضد أي اختراق أو وصول غير مصرح به.</p>
+        </section>
+
+        <!-- 2. مثلث CIA مع صور توضيحية لكل مثال -->
+        <section>
+            <h2 id="sec2-title">2. مثلث أمن المعلومات (La Triade CIA)</h2>
+            <div class="grid-cards">
+                <!-- السرية -->
+                <div class="info-card">
+                    <div>
+                        <div class="card-illustration">
+                            <!-- رسم توضيحي لتشفير الرسائل -->
+                            <svg width="220" height="95" viewBox="0 0 220 95">
+                                <rect x="10" y="25" width="45" height="45" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+                                <text x="32" y="52" font-size="18" text-anchor="middle">📱</text>
+                                <line x1="60" y1="47" x2="160" y2="47" stroke="#2563eb" stroke-width="2" stroke-dasharray="5,5"/>
+                                <circle cx="110" cy="47" r="18" fill="#1e3a8a"/>
+                                <text x="110" y="53" font-size="16" text-anchor="middle">🔒</text>
+                                <rect x="165" y="25" width="45" height="45" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+                                <text x="187" y="52" font-size="18" text-anchor="middle">📲</text>
+                            </svg>
+                        </div>
+                        <h3 id="cia1-title">السرية (Confidentialité)</h3>
+                        <p id="cia1-desc">ضمان أن البيانات لا تُقرأ إلا من طرف الأشخاص المخولين بذلك فقط.</p>
+                    </div>
+                    <div class="example-box" id="cia1-ex"><strong>مثال:</strong> تشفير الرسائل بين هاتفين بحيث يظهر قفل حماية يمنع أي متطفل من قراءتها.</div>
+                </div>
+
+                <!-- النزاهة -->
+                <div class="info-card">
+                    <div>
+                        <div class="card-illustration">
+                            <!-- رسم توضيحي لسلامة التحويل المالي -->
+                            <svg width="220" height="95" viewBox="0 0 220 95">
+                                <rect x="15" y="20" width="80" height="55" rx="8" fill="#dcfce7" stroke="#10b981" stroke-width="2"/>
+                                <text x="55" y="45" font-size="12" font-weight="bold" fill="#065f46" text-anchor="middle">1000 DA</text>
+                                <text x="55" y="63" font-size="14" text-anchor="middle">📄</text>
+                                <text x="112" y="53" font-size="18" text-anchor="middle">➡️</text>
+                                <rect x="130" y="20" width="80" height="55" rx="8" fill="#dcfce7" stroke="#10b981" stroke-width="2"/>
+                                <text x="170" y="45" font-size="12" font-weight="bold" fill="#065f46" text-anchor="middle">1000 DA ✅</text>
+                                <text x="170" y="63" font-size="11" fill="#065f46" text-anchor="middle">Intact</text>
+                            </svg>
+                        </div>
+                        <h3 id="cia2-title">النزاهة (Intégrité)</h3>
+                        <p id="cia2-desc">التأكد من أن البيانات صحيحة ولم يتم التلاعب بها أو تعديلها أثناء النقل.</p>
+                    </div>
+                    <div class="example-box" id="cia2-ex"><strong>مثال:</strong> وصول مبلغ التحويل المالي (1000 DA) كما أُرسل بالضبط دون تغيير أرقامه.</div>
+                </div>
+
+                <!-- التوفر -->
+                <div class="info-card">
+                    <div>
+                        <div class="card-illustration">
+                            <!-- رسم توضيحي لعمل الخادم 24/7 -->
+                            <svg width="220" height="95" viewBox="0 0 220 95">
+                                <rect x="75" y="15" width="70" height="65" rx="8" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+                                <text x="110" y="43" font-size="18" text-anchor="middle">🖥️</text>
+                                <rect x="85" y="53" width="50" height="18" rx="4" fill="#10b981"/>
+                                <text x="110" y="66" font-size="10" font-weight="bold" fill="white" text-anchor="middle">ONLINE 24/7</text>
+                            </svg>
+                        </div>
+                        <h3 id="cia3-title">التوفر (Disponibilité)</h3>
+                        <p id="cia3-desc">ضمان بقاء الأنظمة والخدمات متاحة للعمل في أي وقت يحتاجها المستخدم.</p>
+                    </div>
+                    <div class="example-box" id="cia3-ex"><strong>مثال:</strong> خادم منصة الدراسة يعمل باستمرار (24/7) دون انقطاع عند دخول الطلاب.</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. التهديدات السيبرانية مع صور توضيحية لكل مثال -->
+        <section>
+            <h2 id="sec3-title">3. أبرز التهديدات السيبرانية (Les Menaces)</h2>
+            <div class="grid-cards">
+                <!-- التصيد الاحتيالي -->
+                <div class="info-card">
+                    <div>
+                        <div class="card-illustration">
+                            <!-- رسم توضيحي للتصيد -->
+                            <svg width="220" height="95" viewBox="0 0 220 95">
+                                <rect x="20" y="22" width="75" height="50" rx="8" fill="#fef2f2" stroke="#ef4444" stroke-width="2"/>
+                                <text x="57" y="46" font-size="16" text-anchor="middle">📧⚠️</text>
+                                <text x="57" y="63" font-size="10" fill="#b91c1c" font-weight="bold" text-anchor="middle">Fake Link</text>
+                                <text x="112" y="52" font-size="18" text-anchor="middle">🎣</text>
+                                <rect x="130" y="22" width="70" height="50" rx="8" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+                                <text x="165" y="46" font-size="16" text-anchor="middle">🔑👤</text>
+                                <text x="165" y="63" font-size="10" fill="#334155" text-anchor="middle">Password</text>
+                            </svg>
+                        </div>
+                        <h3 id="th1-title">التصيد الاحتيالي (Phishing)</h3>
+                        <p id="th1-desc">خداع الضحايا عبر رسائل أو مواقع مزيفة لسرقة كلمات المرور والبيانات البنكية.</p>
+                    </div>
+                    <div class="example-box" id="th1-ex"><strong>مثال:</strong> إرسال رابط مزيف يشبه موقع البنك لصيد كلمة مرور الحساب الشخصي.</div>
+                </div>
+
+                <!-- DDoS -->
+                <div class="info-card">
+                    <div>
+                        <div class="card-illustration">
+                            <!-- رسم توضيحي لهجوم DDoS -->
+                            <svg width="220" height="95" viewBox="0 0 220 95">
+                                <text x="35" y="28" font-size="14">💻⚡</text>
+                                <text x="35" y="52" font-size="14">💻⚡</text>
+                                <text x="35" y="76" font-size="14">💻⚡</text>
+                                <line x1="70" y1="25" x2="135" y2="47" stroke="#ef4444" stroke-width="2"/>
+                                <line x1="70" y1="47" x2="135" y2="47" stroke="#ef4444" stroke-width="2"/>
+                                <line x1="70" y1="70" x2="135" y2="47" stroke="#ef4444" stroke-width="2"/>
+                                <rect x="140" y="20" width="65" height="55" rx="8" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+                                <text x="172" y="45" font-size="16" text-anchor="middle">🖥️🔥</text>
+                                <text x="172" y="64" font-size="10" font-weight="bold" fill="#991b1b" text-anchor="middle">CRASH!</text>
+                            </svg>
+                        </div>
+                        <h3 id="th2-title">هجوم حجب الخدمة (DDoS)</h3>
+                        <p id="th2-desc">إغراق الخادم بملايين الطلبات الوهمية في نفس اللحظة لتعطيله عن العمل.</p>
+                    </div>
+                    <div class="example-box" id="th2-ex"><strong>مثال:</strong> هجوم من آلاف الأجهزة في وقت واحد يؤدي إلى انهيار الخادم وتوقفه.</div>
+                </div>
+
+                <!-- Ransomware -->
+                <div class="info-card">
+                    <div>
+                        <div class="card-illustration">
+                            <!-- رسم توضيحي لبرمجيات الفدية -->
+                            <svg width="220" height="95" viewBox="0 0 220 95">
+                                <rect x="25" y="20" width="70" height="55" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+                                <text x="60" y="45" font-size="16" text-anchor="middle">📁🔐</text>
+                                <text x="60" y="64" font-size="10" font-weight="bold" fill="#92400e" text-anchor="middle">LOCKED</text>
+                                <text x="112" y="52" font-size="18" text-anchor="middle">➡️</text>
+                                <rect x="130" y="20" width="65" height="55" rx="8" fill="#fee2e2" stroke="#ef4444" stroke-width="2"/>
+                                <text x="162" y="45" font-size="16" text-anchor="middle">💰₿</text>
+                                <text x="162" y="64" font-size="10" font-weight="bold" fill="#991b1b" text-anchor="middle">RANSOM</text>
+                            </svg>
+                        </div>
+                        <h3 id="th3-title">برمجيات الفدية (Ransomware)</h3>
+                        <p id="th3-desc">فيروس يقوم بتشفير جميع ملفات الحاسوب أو الشبكة ومطالبة الضحية بمال لفكها.</p>
+                    </div>
+                    <div class="example-box" id="th3-ex"><strong>مثال:</strong> قفل جميع مجلدات المؤسسة وطلب فدية مالية مقابل مفتاح فك التشفير.</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. الحلول الدفاعية مع صور توضيحية لكل مثال -->
+        <section>
+            <h2 id="sec4-title">4. الحلول والإجراءات الدفاعية (Les Défenses)</h2>
+            <div class="grid-cards">
+                <!-- Firewall -->
+                <div class="info-card">
+                    <div>
+                        <div class="card-illustration">
+                            <!-- رسم توضيحي للجدار الناري -->
+                            <svg width="220" height="95" viewBox="0 0 220 95">
+                                <text x="30" y="38" font-size="14">🦠❌</text>
+                                <text x="30" y="68" font-size="14">✅➡️</text>
+                                <rect x="85" y="15" width="45" height="65" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/>
+                                <text x="107" y="52" font-size="20" text-anchor="middle">🧱</text>
+                                <rect x="150" y="25" width="50" height="45" rx="8" fill="#dcfce7" stroke="#10b981" stroke-width="2"/>
+                                <text x="175" y="52" font-size="18" text-anchor="middle">🏢</text>
+                            </svg>
+                        </div>
+                        <h3 id="def1-title">جدار الحماية (Firewall)</h3>
+                        <p id="def1-desc">حاجز أمني يراقب حركة البيانات الداخلة والخارجة ويمنع الاتصالات المشبوهة.</p>
+                    </div>
+                    <div class="example-box" id="def1-ex"><strong>مثال:</strong> حظر الهجمات القادمة من الإنترنت والسماح فقط للبيانات الآمنة بالمرور.</div>
+                </div>
+
+                <!-- VPN -->
+                <div class="info-card">
+                    <div>
+                        <div class="card-illustration">
+                            <!-- رسم توضيحي لنفق VPN -->
+                            <svg width="220" height="95" viewBox="0 0 220 95">
+                                <text x="25" y="52" font-size="18" text-anchor="middle">💻</text>
+                                <rect x="50" y="32" width="120" height="30" rx="15" fill="#1e3a8a"/>
+                                <text x="110" y="51" font-size="11" fill="white" font-weight="bold" text-anchor="middle">🛡️ VPN TUNNEL</text>
+                                <text x="195" y="52" font-size="18" text-anchor="middle">🌐</text>
+                            </svg>
+                        </div>
+                        <h3 id="def2-title">الشبكة الافتراضية (VPN)</h3>
+                        <p id="def2-desc">إنشاء نفق مشفر يحمي خصوصية المستخدم ويخفي عنوان IP الخاص به أثناء التصفح.</p>
+                    </div>
+                    <div class="example-box" id="def2-ex"><strong>مثال:</strong> الاتصال بشبكة واي فاي عامة في مقهى بأمان تام عبر نفق مشفر.</div>
+                </div>
+
+                <!-- التشفير -->
+                <div class="info-card">
+                    <div>
+                        <div class="card-illustration">
+                            <!-- رسم توضيحي للتشفير -->
+                            <svg width="220" height="95" viewBox="0 0 220 95">
+                                <rect x="15" y="28" width="60" height="40" rx="6" fill="#eff6ff" stroke="#3b82f6" stroke-width="2"/>
+                                <text x="45" y="52" font-size="11" font-weight="bold" fill="#1e3a8a" text-anchor="middle">"Hello"</text>
+                                <text x="110" y="52" font-size="16" text-anchor="middle">🔑⚙️</text>
+                                <rect x="145" y="28" width="60" height="40" rx="6" fill="#0f172a"/>
+                                <text x="175" y="52" font-size="11" font-weight="bold" fill="#38bdf8" text-anchor="middle">#9X@2!</text>
+                            </svg>
+                        </div>
+                        <h3 id="def3-title">التشفير (Cryptographie)</h3>
+                        <p id="def3-desc">تحويل البيانات إلى رموز غير مفهومة لا تُفتح إلا بمفتاح فك التشفير الصحيح.</p>
+                    </div>
+                    <div class="example-box" id="def3-ex"><strong>مثال:</strong> تحويل كلمة "Hello" إلى رموز معقدة (#9X@2!) لحماية كلمات المرور في قواعد البيانات.</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. قسم الكويز التفاعلي -->
+        <section>
+            <h2 id="quiz-sec-title">5. اختبر معلوماتك (Quiz Interactif)</h2>
+            <p id="quiz-sec-desc">أجب عن الأسئلة التالية لتقييم مدى استيعابك لمفاهيم أمن الشبكات:</p>
+            <div id="quiz-box"></div>
+            <button type="button" class="submit-btn" id="submit-quiz-btn">تحقق من النتيجة</button>
+            <div id="quiz-result"></div>
+        </section>
+    </div>
+
+    <footer>
+        <p id="footer-text">تم إعداد وتطوير الموقع بواسطة: <strong>Yasmine Kacimi</strong> | مشروع تخصص إعلام آلي وقاعدة بيانات</p>
+    </footer>
+
+    <script>
+        const translations = {
+            ar: {
+                dir: "rtl",
+                headerTitle: "أمن الشبكات (Sécurité Réseau)",
+                headerSubtitle: "دليل بصري شامل للمفاهيم الأساسية، التهديدات السيبرانية، أمثلة تطبيقية، واختبار تفاعلي",
+                sec1Title: "1. مقدمة حول أمن الشبكات",
+                sec1Desc: "يُعرف أمن الشبكات بأنه مجموعة السياسات، التقنيات، والبرمجيات المصممة لحماية سلامة، سرية، وتوفر البيانات والبنية التحتية للشبكة ضد أي اختراق أو وصول غير مصرح به.",
+                sec2Title: "2. مثلث أمن المعلومات (La Triade CIA)",
+                cia1Title: "السرية (Confidentialité)",
+                cia1Desc: "ضمان أن البيانات لا تُقرأ إلا من طرف الأشخاص المخولين بذلك فقط.",
+                cia1Ex: "<strong>مثال:</strong> تشفير الرسائل بين هاتفين بحيث يظهر قفل حماية يمنع أي متطفل من قراءتها.",
+                cia2Title: "النزاهة (Intégrité)",
+                cia2Desc: "التأكد من أن البيانات صحيحة ولم يتم التلاعب بها أو تعديلها أثناء النقل.",
+                cia2Ex: "<strong>مثال:</strong> وصول مبلغ التحويل المالي (1000 DA) كما أُرسل بالضبط دون تغيير أرقامه.",
+                cia3Title: "التوفر (Disponibilité)",
+                cia3Desc: "ضمان بقاء الأنظمة والخدمات متاحة للعمل في أي وقت يحتاجها المستخدم.",
+                cia3Ex: "<strong>مثال:</strong> خادم منصة الدراسة يعمل باستمرار (24/7) دون انقطاع عند دخول الطلاب.",
+                sec3Title: "3. أبرز التهديدات السيبرانية (Les Menaces)",
+                th1Title: "التصيد الاحتيالي (Phishing)",
+                th1Desc: "خداع الضحايا عبر رسائل أو مواقع مزيفة لسرقة كلمات المرور والبيانات البنكية.",
+                th1Ex: "<strong>مثال:</strong> إرسال رابط مزيف يشبه موقع البنك لصيد كلمة مرور الحساب الشخصي.",
+                th2Title: "هجوم حجب الخدمة (DDoS)",
+                th2Desc: "إغراق الخادم بملايين الطلبات الوهمية في نفس اللحظة لتعطيله عن العمل.",
+                th2Ex: "<strong>مثال:</strong> هجوم من آلاف الأجهزة في وقت واحد يؤدي إلى انهيار الخادم وتوقفه.",
+                th3Title: "برمجيات الفدية (Ransomware)",
+                th3Desc: "فيروس يقوم بتشفير جميع ملفات الحاسوب أو الشبكة ومطالبة الضحية بمال لفكها.",
+                th3Ex: "<strong>مثال:</strong> قفل جميع مجلدات المؤسسة وطلب فدية مالية مقابل مفتاح فك التشفير.",
+                sec4Title: "4. الحلول والإجراءات الدفاعية (Les Défenses)",
+                def1Title: "جدار الحماية (Firewall)",
+                def1Desc: "حاجز أمني يراقب حركة البيانات الداخلة والخارجة ويمنع الاتصالات المشبوهة.",
+                def1Ex: "<strong>مثال:</strong> حظر الهجمات القادمة من الإنترنت والسماح فقط للبيانات الآمنة بالمرور.",
+                def2Title: "الشبكة الافتراضية (VPN)",
+                def2Desc: "إنشاء نفق مشفر يحمي خصوصية المستخدم ويخفي عنوان IP الخاص به أثناء التصفح.",
+                def2Ex: "<strong>مثال:</strong> الاتصال بشبكة واي فاي عامة في مقهى بأمان تام عبر نفق مشفر.",
+                def3Title: "التشفير (Cryptographie)",
+                def3Desc: "تحويل البيانات إلى رموز غير مفهومة لا تُفتح إلا بمفتاح فك التشفير الصحيح.",
+                def3Ex: "<strong>مثال:</strong> تحويل كلمة 'Hello' إلى رموز معقدة (#9X@2!) لحماية كلمات المرور في قواعد البيانات.",
+                quizTitle: "5. اختبر معلوماتك (Quiz Interactif)",
+                quizDesc: "أجب عن الأسئلة التالية لتقييم مدى استيعابك لمفاهيم أمن الشبكات:",
+                submitBtn: "تحقق من النتيجة",
+                footer: "تم إعداد وتطوير الموقع بواسطة: <strong>Yasmine Kacimi</strong> | مشروع تخصص إعلام آلي وقاعدة بيانات",
+                scoreMsg: (s, t) => `نتيجتك النهائية هي: ${s} من ${t}`,
+                questions: [
+                    { q: "1. ماذا يمثل حرف 'C' في مثلث أمن المعلومات CIA؟", opts: ["التوفر (Disponibilité)", "السرية (Confidentialité)", "التشفير (Cryptographie)"], ans: 1 },
+                    { q: "2. ما هو الهجوم الذي يعتمد على إغراق الخادم بطلبات وهمية لتعطيله؟", opts: ["Phishing", "Ransomware", "DDoS"], ans: 2 },
+                    { q: "3. ما هي الوظيفة الأساسية لجدار الحماية (Firewall)؟", opts: ["مراقبة وتصفية حركة المرور في الشبكة", "تسريع سرعة الإنترنت", "تصميم صفحات الويب"], ans: 0 },
+                    { q: "4. إرسال رسالة مزيفة لسرقة كلمة مرور الضحية يُسمى:", opts: ["VPN", "Phishing", "Intégrité"], ans: 1 },
+                    { q: "5. أي تقنية تقوم بإنشاء نفق اتصال مشفر وآمن عبر الإنترنت؟", opts: ["VPN", "DDoS", "HTTP"], ans: 0 }
+                ]
+            },
+            fr: {
+                dir: "ltr",
+                headerTitle: "Sécurité des Réseaux (Network Security)",
+                headerSubtitle: "Guide visuel complet des notions de base, menaces cybernétiques, exemples pratiques et quiz",
+                sec1Title: "1. Introduction à la Sécurité Réseau",
+                sec1Desc: "La sécurité réseau regroupe l'ensemble des politiques, technologies et logiciels conçus pour protéger l'intégrité, la confidentialité et la disponibilité des données et de l'infrastructure réseau.",
+                sec2Title: "2. La Triade CIA (Les Piliers de la Sécurité)",
+                cia1Title: "Confidentialité",
+                cia1Desc: "Garantir que les données ne sont accessibles qu'aux personnes autorisées.",
+                cia1Ex: "<strong>Exemple :</strong> Le chiffrement des messages entre deux téléphones avec un cadenas empêchant toute lecture externe.",
+                cia2Title: "Intégrité",
+                cia2Desc: "S'assurer que les données sont exactes et n'ont pas été modifiées lors du transfert.",
+                cia2Ex: "<strong>Exemple :</strong> La réception d'un virement bancaire (1000 DA) intact sans modification des chiffres.",
+                cia3Title: "Disponibilité",
+                cia3Desc: "Garantir que les systèmes et services restent accessibles à tout moment.",
+                cia3Ex: "<strong>Exemple :</strong> Un serveur éducatif fonctionnant 24h/24 et 7j/7 sans interruption pour les étudiants.",
+                sec3Title: "3. Les Principales Menaces Cybernétiques",
+                th1Title: "Hameçonnage (Phishing)",
+                th1Desc: "Tromper les victimes via de faux e-mails ou sites pour voler leurs identifiants.",
+                th1Ex: "<strong>Exemple :</strong> Envoi d'un faux lien bancaire pour piéger l'utilisateur et voler son mot de passe.",
+                th2Title: "Attaque par Déni de Service (DDoS)",
+                th2Desc: "Saturer un serveur avec des millions de requêtes simultanées pour le rendre inaccessible.",
+                th2Ex: "<strong>Exemple :</strong> Attaque simultanée depuis des milliers de PC provoquant le crash du serveur.",
+                th3Title: "Rançongiciel (Ransomware)",
+                th3Desc: "Logiciel malveillant qui chiffre les fichiers et exige une rançon pour les débloquer.",
+                th3Ex: "<strong>Exemple :</strong> Verrouillage des dossiers d'une entreprise avec demande de paiement en Bitcoin.",
+                sec4Title: "4. Solutions et Mesures de Défense",
+                def1Title: "Pare-feu (Firewall)",
+                def1Desc: "Barrière de sécurité qui surveille et filtre le trafic réseau entrant et sortant.",
+                def1Ex: "<strong>Exemple :</strong> Blocage des attaques provenant d'Internet tout en laissant passer le trafic sûr.",
+                def2Title: "Réseau Privé Virtuel (VPN)",
+                def2Desc: "Création d'un tunnel chiffré protégeant la confidentialité et masquant l'adresse IP.",
+                def2Ex: "<strong>Exemple :</strong> Connexion sécurisée sur un Wi-Fi public grâce à un tunnel chiffré.",
+                def3Title: "Cryptographie",
+                def3Desc: "Transformation des données en code illisible sans la clé de déchiffrement appropriée.",
+                def3Ex: "<strong>Exemple :</strong> Conversion du mot 'Hello' en code complexe (#9X@2!) dans la base de données.",
+                quizTitle: "5. Testez vos connaissances (Quiz Interactif)",
+                quizDesc: "Répondez aux questions suivantes pour évaluer votre compréhension :",
+                submitBtn: "Vérifier le score",
+                footer: "Conçu et développé par : <strong>Yasmine Kacimi</strong> | Projet TS Informatique (Base de Données)",
+                scoreMsg: (s, t) => `Votre score final est : ${s} sur ${t}`,
+                questions: [
+                    { q: "1. Que représente la lettre 'C' dans la triade CIA ?", opts: ["Disponibilité", "Confidentialité", "Cryptographie"], ans: 1 },
+                    { q: "2. Quelle attaque consiste à saturer un serveur de requêtes pour le bloquer ?", opts: ["Phishing", "Ransomware", "DDoS"], ans: 2 },
+                    { q: "3. Quel est le rôle principal d'un Pare-feu (Firewall) ?", opts: ["Filtrer et contrôler le trafic réseau", "Accélérer la connexion Wi-Fi", "Créer des sites web"], ans: 0 },
+                    { q: "4. Envoyer un faux e-mail pour voler un mot de passe s'appelle :", opts: ["VPN", "Phishing", "Intégrité"], ans: 1 },
+                    { q: "5. Quelle technologie crée un tunnel chiffré sécurisé sur Internet ?", opts: ["VPN", "DDoS", "HTTP"], ans: 0 }
+                ]
+            },
+            en: {
+                dir: "ltr",
+                headerTitle: "Network Security (Sécurité Réseau)",
+                headerSubtitle: "Comprehensive visual guide to core concepts, cyber threats, practical examples, and quiz",
+                sec1Title: "1. Introduction to Network Security",
+                sec1Desc: "Network security consists of the policies, technologies, and software adopted to protect the integrity, confidentiality, and availability of computer networks and data.",
+                sec2Title: "2. The CIA Triad (Core Pillars)",
+                cia1Title: "Confidentiality",
+                cia1Desc: "Ensuring that sensitive data is accessed only by authorized individuals.",
+                cia1Ex: "<strong>Example:</strong> Encrypting messages between two phones with a security lock preventing eavesdropping.",
+                cia2Title: "Integrity",
+                cia2Desc: "Ensuring that data remains accurate and unaltered during transmission.",
+                cia2Ex: "<strong>Example:</strong> Receiving a bank transfer (1000 DA) intact without any alteration of numbers.",
+                cia3Title: "Availability",
+                cia3Desc: "Guaranteeing that network services and systems are accessible whenever needed.",
+                cia3Ex: "<strong>Example:</strong> A university platform server operating 24/7 without downtime for students.",
+                sec3Title: "3. Common Cyber Threats",
+                th1Title: "Phishing",
+                th1Desc: "Tricking victims through fake emails or websites to steal passwords and financial data.",
+                th1Ex: "<strong>Example:</strong> Sending a fake bank link to bait users and steal their login password.",
+                th2Title: "DDoS Attack",
+                th2Desc: "Flooding a server with millions of fake requests to crash it and deny service.",
+                th2Ex: "<strong>Example:</strong> Simultaneous attack from thousands of devices causing the server to crash.",
+                th3Title: "Ransomware",
+                th3Desc: "Malicious software that encrypts files and demands a ransom payment to unlock them.",
+                th3Ex: "<strong>Example:</strong> Locking company folders and demanding Bitcoin ransom for the decryption key.",
+                sec4Title: "4. Defensive Solutions & Measures",
+                def1Title: "Firewall",
+                def1Desc: "A security barrier that monitors and filters incoming and outgoing network traffic.",
+                def1Ex: "<strong>Example:</strong> Blocking malicious attacks from the internet while allowing safe traffic.",
+                def2Title: "Virtual Private Network (VPN)",
+                def2Desc: "Creates an encrypted tunnel that protects privacy and hides the user's IP address.",
+                def2Ex: "<strong>Example:</strong> Safely connecting to public Wi-Fi in a cafe through an encrypted tunnel.",
+                def3Title: "Cryptography",
+                def3Desc: "Converting readable data into encoded text that requires a secret key to unlock.",
+                def3Ex: "<strong>Example:</strong> Converting the word 'Hello' into complex code (#9X@2!) inside databases.",
+                quizTitle: "5. Test Your Knowledge (Interactive Quiz)",
+                quizDesc: "Answer the following questions to test your understanding of network security:",
+                submitBtn: "Check Score",
+                footer: "Designed & Developed by: <strong>Yasmine Kacimi</strong> | IT & Databases Project",
+                scoreMsg: (s, t) => `Your final score is: ${s} out of ${t}`,
+                questions: [
+                    { q: "1. What does 'C' stand for in the CIA Triad?", opts: ["Availability", "Confidentiality", "Cryptography"], ans: 1 },
+                    { q: "2. Which attack floods a server with fake traffic to shut it down?", opts: ["Phishing", "Ransomware", "DDoS"], ans: 2 },
+                    { q: "3. What is the main function of a Firewall?", opts: ["Monitor and filter network traffic", "Increase internet speed", "Design web pages"], ans: 0 },
+                    { q: "4. Sending a fake email to steal a user's password is called:", opts: ["VPN", "Phishing", "Integrity"], ans: 1 },
+                    { q: "5. Which technology creates a secure, encrypted tunnel over the internet?", opts: ["VPN", "DDoS", "HTTP"], ans: 0 }
+                ]
+            }
+        };
+
+        let activeLang = 'ar';
+
+        function updateLanguage(lang) {
+            activeLang = lang;
+            const d = translations[lang];
+
+            document.getElementById('main-html').setAttribute('dir', d.dir);
+            document.getElementById('main-html').setAttribute('lang', lang);
+
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                btn.classList.toggle('active', btn.getAttribute('data-lang') === lang);
+            });
+
+            document.getElementById('header-title').textContent = d.headerTitle;
+            document.getElementById('header-subtitle').textContent = d.headerSubtitle;
+            document.getElementById('sec1-title').textContent = d.sec1Title;
+            document.getElementById('sec1-desc').textContent = d.sec1Desc;
+            document.getElementById('sec2-title').textContent = d.sec2Title;
+
+            document.getElementById('cia1-title').textContent = d.cia1Title;
+            document.getElementById('cia1-desc').textContent = d.cia1Desc;
+            document.getElementById('cia1-ex').innerHTML = d.cia1Ex;
+
+            document.getElementById('cia2-title').textContent = d.cia2Title;
+            document.getElementById('cia2-desc').textContent = d.cia2Desc;
+            document.getElementById('cia2-ex').innerHTML = d.cia2Ex;
+
+            document.getElementById('cia3-title').textContent = d.cia3Title;
+            document.getElementById('cia3-desc').textContent = d.cia3Desc;
+            document.getElementById('cia3-ex').innerHTML = d.cia3Ex;
+
+            document.getElementById('sec3-title').textContent = d.sec3Title;
+            document.getElementById('th1-title').textContent = d.th1Title;
+            document.getElementById('th1-desc').textContent = d.th1Desc;
+            document.getElementById('th1-ex').innerHTML = d.th1Ex;
+
+            document.getElementById('th2-title').textContent = d.th2Title;
+            document.getElementById('th2-desc').textContent = d.th2Desc;
+            document.getElementById('th2-ex').innerHTML = d.th2Ex;
+
+            document.getElementById('th3-title').textContent = d.th3Title;
+            document.getElementById('th3-desc').textContent = d.th3Desc;
+            document.getElementById('th3-ex').innerHTML = d.th3Ex;
+
+            document.getElementById('sec4-title').textContent = d.sec4Title;
+            document.getElementById('def1-title').textContent = d.def1Title;
+            document.getElementById('def1-desc').textContent = d.def1Desc;
+            document.getElementById('def1-ex').innerHTML = d.def1Ex;
+
+            document.getElementById('def2-title').textContent = d.def2Title;
+            document.getElementById('def2-desc').textContent = d.def2Desc;
+            document.getElementById('def2-ex').innerHTML = d.def2Ex;
+
+            document.getElementById('def3-title').textContent = d.def3Title;
+            document.getElementById('def3-desc').textContent = d.def3Desc;
+            document.getElementById('def3-ex').innerHTML = d.def3Ex;
+
+            document.getElementById('quiz-sec-title').textContent = d.quizTitle;
+            document.getElementById('quiz-sec-desc').textContent = d.quizDesc;
+            document.getElementById('submit-quiz-btn').textContent = d.submitBtn;
+            document.getElementById('footer-text').innerHTML = d.footer;
+
+            renderQuiz(d.questions);
+            document.getElementById('quiz-result').style.display = 'none';
+        }
+
+        function renderQuiz(questions) {
+            const box = document.getElementById('quiz-box');
+            box.innerHTML = '';
+            questions.forEach((item, idx) => {
+                let optsHTML = item.opts.map((opt, oIdx) => `
+                    <label class="option-label">
+                        <input type="radio" name="q${idx}" value="${oIdx}"> ${opt}
+                    </label>
+                `).join('');
+                box.innerHTML += `
+                    <div class="question-block">
+                        <div class="question-title">${item.q}</div>
+                        ${optsHTML}
+                    </div>
+                `;
+            });
+        }
+
+        document.querySelectorAll('.lang-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                updateLanguage(this.getAttribute('data-lang'));
+            });
+        });
+
+        document.getElementById('submit-quiz-btn').addEventListener('click', function() {
+            const qs = translations[activeLang].questions;
+            let score = 0;
+            qs.forEach((item, idx) => {
+                const chosen = document.querySelector(`input[name="q${idx}"]:checked`);
+                if (chosen && parseInt(chosen.value) === item.ans) {
+                    score++;
+                }
+            });
+            const res = document.getElementById('quiz-result');
+            res.style.display = 'block';
+            res.textContent = translations[activeLang].scoreMsg(score, qs.length);
+            res.style.backgroundColor = score >= 4 ? '#dcfce7' : '#fef3c7';
+            res.style.color = score >= 4 ? '#065f46' : '#92400e';
+        });
+
+        // تشغيل اللغة الافتراضية
+        updateLanguage('ar');
+    </script>
+</body>
+</html>
