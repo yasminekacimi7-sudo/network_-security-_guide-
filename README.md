@@ -1,7 +1,6 @@
 # 🛡️ Interactive Network Security & CIA Triad Guide
 
 [![Live Demo](https://img.shields.io/badge/Live_Demo-Netlify-00C7B7?style=for-the-badge&logo=netlify&logoColor=white)](https://shimmering-cocada-0af035.netlify.app)
-[![Languages](https://img.shields.io/badge/Languages-AR_%7C_FR_%7C_EN-blue?style=for-the-badge)]()
 [![Responsive](https://img.shields.io/badge/Design-Responsive-green?style=for-the-badge)]()
 
 ---
